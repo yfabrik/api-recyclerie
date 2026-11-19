@@ -1,0 +1,14 @@
+import type { ApiDataResponse } from "../types/response.js";
+
+/** Database engines the API runs on: MariaDB in production, SQLite in dev and tests. */
+export type SystemDatabaseDialect = "mariadb" | "sqlite";
+
+/** The database the API is connected to. */
+export interface SystemDatabaseDto {
+  dialect: SystemDatabaseDialect;
+  /** Server version without vendor suffix, e.g. `"11.4.13"` or `"3.44.2"`. */
+  version: string;
+}
+
+/** `GET /api/system/database` */
+export type SystemDatabaseResponse = ApiDataResponse<SystemDatabaseDto>;

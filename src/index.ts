@@ -23,6 +23,7 @@ export * from "./responses/recycleries.js";
 export * from "./responses/salesAnalytics.js";
 export * from "./responses/salesTransactions.js";
 export * from "./responses/skills.js";
+export * from "./responses/system.js";
 export * from "./responses/tasks.js";
 export * from "./responses/taskSchedule.js";
 export * from "./responses/timeRanges.js";
