@@ -127,7 +127,7 @@ export interface SalesTransactionStatsDto {
 /** One row of a sales history breakdown: the listed transactions that share `key`. */
 export interface SalesHistoryBreakdownRowDto<K extends string> {
   key: K;
-  /** Number of transactions (a split payment counts once). */
+  /** Number of transactions (a mixed payment counts once). */
   count: number;
   /** Sum of `total_amount` in euros, rounded to the cent, Refunds negative. */
   amount: number;
@@ -142,7 +142,7 @@ export interface SalesHistoryBreakdownRowDto<K extends string> {
  */
 export interface SalesHistoryStatsDto {
   by_transaction_type: SalesHistoryBreakdownRowDto<TransactionType>[];
-  /** By the transaction's `payment_method`: a split payment is one `mixed` row. Amounts are net of Refunds. */
+  /** By the transaction's `payment_method`: a mixed payment is one `mixed` row. Amounts are net of Refunds. */
   by_payment_method: SalesHistoryBreakdownRowDto<SalesPaymentMethod>[];
 }
 
