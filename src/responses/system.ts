@@ -8,6 +8,16 @@ export interface SystemDatabaseDto {
   dialect: SystemDatabaseDialect;
   /** Server version without vendor suffix, e.g. `"11.4.13"` or `"3.44.2"`. */
   version: string;
+  /**
+   * Bytes taken by the app's data and indexes, `null` when the size could not be read.
+   * MariaDB's figure is an estimate from table statistics.
+   */
+  usedBytes: number | null;
+  /**
+   * Used bytes plus the free space the database keeps reserved, `null` when the
+   * size could not be read.
+   */
+  diskBytes: number | null;
 }
 
 /** `GET /api/system/database` */
