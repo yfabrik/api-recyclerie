@@ -1,7 +1,8 @@
 import type { ApiDataResponse } from "../types/response.js";
 
 /** Database engines the API runs on: MariaDB in production, SQLite in dev and tests. */
-export type SystemDatabaseDialect = "mariadb" | "sqlite";
+export const SYSTEM_DATABASE_DIALECTS = ["mariadb", "sqlite"] as const;
+export type SystemDatabaseDialect = (typeof SYSTEM_DATABASE_DIALECTS)[number];
 
 /** The database the API is connected to. */
 export interface SystemDatabaseDto {
