@@ -124,6 +124,28 @@ export interface SalesTransactionStatsDto {
   }[];
 }
 
+/** One row of a sales history breakdown: the listed transactions that share `key`. */
+export interface SalesHistoryBreakdownRowDto<K extends string> {
+  key: K;
+  /** Number of transactions (a mixed payment counts once). */
+  count: number;
+  /** Sum of `total_amount` in euros, rounded to the cent, Refunds negative. */
+  amount: number;
+}
+
+/**
+ * `GET /sales-transactions/stats/history`: the transactions
+ * `GET /sales-transactions` lists for the same query, broken down two ways.
+ * Same rows as the list (no `status` rule, lineless Sales included). Each list
+ * holds only the keys that occur, by count, largest first; ties follow
+ * `TRANSACTION_TYPES` / `SALES_PAYMENT_METHODS` order.
+ */
+export interface SalesHistoryStatsDto {
+  by_transaction_type: SalesHistoryBreakdownRowDto<TransactionType>[];
+  /** By the transaction's `payment_method`: a mixed payment is one `mixed` row. Amounts are net of Refunds. */
+  by_payment_method: SalesHistoryBreakdownRowDto<SalesPaymentMethod>[];
+}
+
 export interface PostalCodeStatsDto {
   customer_postal_code: FrenchPostalCode;
   transaction_count: number;
@@ -152,6 +174,7 @@ export type CreateSalesTransactionResponse = ApiDataResponse<CreateSaleTransacti
 export type CreateRefundResponse = ApiDataResponse<CreateRefundResultDto>;
 export type ListRefundsResponse = ApiDataResponse<ListRefundsResultDto>;
 export type SalesTransactionStatsResponse = ApiDataResponse<SalesTransactionStatsDto>;
+export type SalesHistoryStatsResponse = ApiDataResponse<SalesHistoryStatsDto>;
 export type PostalCodeStatsResponse = ApiDataResponse<PostalCodeStatsDto[]>;
 export type UpdateSalesTransactionResponse = ApiDataResponse<SalesTransactionDto>;
 export type DeleteSalesTransactionResponse = ApiMessageResponse;
