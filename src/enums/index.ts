@@ -5,6 +5,7 @@ export const ARRIVAL_SOURCE_TYPES = [
   "point",
   "apport",
   "house_clearance",
+  "distributor_store",
 ] as const;
 export type ArrivalSourceType = (typeof ARRIVAL_SOURCE_TYPES)[number];
 

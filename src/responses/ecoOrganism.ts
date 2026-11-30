@@ -119,6 +119,7 @@ export const EMPTY_ECO_ORG_QUARTER_IN_BREAKDOWN: EcoOrgQuarterInBreakdownDto = {
     point: { total_weight_kg: 0, categories: [] },
     apport: { total_weight_kg: 0, categories: [] },
     house_clearance: { total_weight_kg: 0, categories: [] },
+    distributor_store: { total_weight_kg: 0, categories: [] },
   },
 };
 
