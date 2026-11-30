@@ -214,6 +214,10 @@
       "types": "./dist/responses/skills.d.ts",
       "import": "./dist/responses/skills.js"
     },
+    "./responses/system": {
+      "types": "./dist/responses/system.d.ts",
+      "import": "./dist/responses/system.js"
+    },
     "./responses/tasks": {
       "types": "./dist/responses/tasks.d.ts",
       "import": "./dist/responses/tasks.js"
