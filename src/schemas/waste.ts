@@ -39,6 +39,10 @@ export const listWasteQuerySchema = z.object({
 /** Filters of the stats summary: the same waste disposals as the list. */
 export const wasteStatsQuerySchema = listWasteQuerySchema;
 
+/**
+ * Query of `GET /waste-disposals/stats/by-category`, its only user.
+ * @deprecated unused; includes Category with the wrong alias `categorie`; groups by disposal row instead of by category. See `recyclerie_backend/.scratch/waste-stats-by-category/issues/01-fix-or-remove.md`.
+ */
 export const wasteDateRangeQuerySchema = z.object({
   date_from: isoDateSchema().optional(),
   date_to: isoDateSchema().optional(),
@@ -51,10 +55,12 @@ export const wasteIdParamsSchema = z.object({
 export type WasteBody = z.infer<typeof wasteBodySchema>;
 export type ListWasteQuery = z.infer<typeof listWasteQuerySchema>;
 export type WasteStatsQuery = z.infer<typeof wasteStatsQuerySchema>;
+/** @deprecated unused; includes Category with the wrong alias `categorie`; groups by disposal row instead of by category. See `recyclerie_backend/.scratch/waste-stats-by-category/issues/01-fix-or-remove.md`. */
 export type WasteDateRangeQuery = z.infer<typeof wasteDateRangeQuerySchema>;
 export type WasteIdParams = z.infer<typeof wasteIdParamsSchema>;
 export type WasteBodyInput = z.input<typeof wasteBodySchema>;
 export type ListWasteQueryInput = z.input<typeof listWasteQuerySchema>;
 export type WasteStatsQueryInput = z.input<typeof wasteStatsQuerySchema>;
+/** @deprecated unused; includes Category with the wrong alias `categorie`; groups by disposal row instead of by category. See `recyclerie_backend/.scratch/waste-stats-by-category/issues/01-fix-or-remove.md`. */
 export type WasteDateRangeQueryInput = z.input<typeof wasteDateRangeQuerySchema>;
 export type WasteIdParamsInput = z.input<typeof wasteIdParamsSchema>;
