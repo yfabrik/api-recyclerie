@@ -38,6 +38,14 @@ export interface ArrivalDto extends ArrivalBaseDto {
   CollectionPoint?: CollectionPointRefDto | null | undefined;
 }
 
+/** An arrival as `GET /arrivals` lists it, with what the caller may do with it. */
+export interface ArrivalListItemDto extends ArrivalDto {
+  /** Labeled items linked to the Arrival. More than 0 means it is a Labelled arrival. */
+  labeled_item_count: number;
+  /** Whether the caller may delete it now: their own, unlabelled, within 30 minutes of its creation. */
+  is_deletable: boolean;
+}
+
 export interface ArrivalStatsDto {
   total_arrivals?: number | undefined;
   total_weight?: number | null | undefined;
@@ -54,7 +62,7 @@ export interface ArrivalCategoryStatsDto {
   categorie?: CategoryRefDto | undefined;
 }
 
-export type ListArrivalsResponse = ApiPaginatedResponse<ArrivalDto>;
+export type ListArrivalsResponse = ApiPaginatedResponse<ArrivalListItemDto>;
 export type DetailArrivalResponse = ApiDataResponse<ArrivalDto>;
 export type CreateArrivalResponse = ApiDataResponse<ArrivalDto>;
 export type UpdateArrivalResponse = ApiMessageResponse;
