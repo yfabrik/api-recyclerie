@@ -242,6 +242,10 @@
       "types": "./dist/responses/waste.d.ts",
       "import": "./dist/responses/waste.js"
     },
+    "./domain/arrivalWeightSplit": {
+      "types": "./dist/domain/arrivalWeightSplit.d.ts",
+      "import": "./dist/domain/arrivalWeightSplit.js"
+    },
     "./domain/calendar": {
       "types": "./dist/domain/calendar.d.ts",
       "import": "./dist/domain/calendar.js"
