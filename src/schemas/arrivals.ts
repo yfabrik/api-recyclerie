@@ -39,9 +39,15 @@ export const arrivalFilterSchema = z.object({
   category_id: idSchema().optional(),
   source_type: enumSchema(ARRIVAL_SOURCE_TYPES).optional(),
   status: enumSchema(ARRIVAL_STATUSES).optional(),
+  /** `arrival_date` within these Paris days. */
   date_from: isoDateSchema().optional(),
   date_to: isoDateSchema().optional(),
   collection_point_id: idSchema().optional(),
+  /** Only the arrivals the caller recorded (`processed_by`). Query string "true" / "false". */
+  mine: z.stringbool().optional(),
+  /** `created_at` within these Paris days: when the Arrival was recorded, not its `arrival_date`. */
+  created_from: isoDateSchema().optional(),
+  created_to: isoDateSchema().optional(),
 });
 
 export const arrivalDateFilterSchema = z.object({
