@@ -36,6 +36,9 @@ export const listWasteQuerySchema = z.object({
   date_to: isoDateSchema().optional(),
 });
 
+/** Filters of the stats summary: the same waste disposals as the list. */
+export const wasteStatsQuerySchema = listWasteQuerySchema;
+
 export const wasteDateRangeQuerySchema = z.object({
   date_from: isoDateSchema().optional(),
   date_to: isoDateSchema().optional(),
@@ -47,9 +50,11 @@ export const wasteIdParamsSchema = z.object({
 
 export type WasteBody = z.infer<typeof wasteBodySchema>;
 export type ListWasteQuery = z.infer<typeof listWasteQuerySchema>;
+export type WasteStatsQuery = z.infer<typeof wasteStatsQuerySchema>;
 export type WasteDateRangeQuery = z.infer<typeof wasteDateRangeQuerySchema>;
 export type WasteIdParams = z.infer<typeof wasteIdParamsSchema>;
 export type WasteBodyInput = z.input<typeof wasteBodySchema>;
 export type ListWasteQueryInput = z.input<typeof listWasteQuerySchema>;
+export type WasteStatsQueryInput = z.input<typeof wasteStatsQuerySchema>;
 export type WasteDateRangeQueryInput = z.input<typeof wasteDateRangeQuerySchema>;
 export type WasteIdParamsInput = z.input<typeof wasteIdParamsSchema>;
