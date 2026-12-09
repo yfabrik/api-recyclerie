@@ -23,7 +23,6 @@ export const labeledItemDataSchema = z.object({
   price: z.coerce.number().nonnegative("prix requis"),
   cost: z.coerce.number().nonnegative().nullish().prefault(null),//TODO alors il exist sur le models mais jamais use
   condition_state: enumSchema(CONDITION_STATES).optional(),
-  location: z.string().nullish(),//TODO exist meme pas sur le model
   // TODO POST /items and PUT /items/:id throw it away: an Arrival is linked only when labelled
   // as a whole (POST /arrivals/:id/labeled-items), where the server splits its weight
   // and refuses one already labelled. See the backend's docs/adr/0002.
