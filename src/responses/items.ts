@@ -5,6 +5,7 @@ import type {
   ApiMessageResponse,
   ApiPaginatedResponse,
 } from "../types/response.js";
+import type { ArrivalBaseDto } from "./arrivals.js";
 import type { CategoryBaseDto, CategoryRefDto } from "./categories.js";
 import type { RecycleryBaseDto, RecycleryRefDto } from "./recycleries.js";
 import type { UserBaseDto, UserRefDto } from "./users.js";
@@ -26,6 +27,8 @@ export interface LabeledItemBaseDto {
   subcategory_id: CategoryBaseDto["id"] | null;
   recyclery_id: RecycleryBaseDto["id"] | null;
   created_by: UserBaseDto["id"] | null;
+  /** The Arrival it was labelled from; null for most items (docs/adr/0002 in the backend). */
+  arrival_id: ArrivalBaseDto["id"] | null;
   createdAt: IsoDateTime;
   updatedAt: IsoDateTime;
 }
@@ -56,6 +59,8 @@ export interface LabeledItemStatsDto {
 export type ListLabeledItemsResponse = ApiPaginatedResponse<LabeledItemWithSaleDto>;
 export type DetailLabeledItemResponse = ApiDataResponse<LabeledItemWithSaleDto>;
 export type CreateLabeledItemResponse = ApiDataResponse<LabeledItemWithSaleDto[]>;
+/** `POST /api/arrivals/:id/labeled-items`: the same as `POST /items`, so the front prints them alike. */
+export type LabelArrivalResponse = CreateLabeledItemResponse;
 export type UpdateLabeledItemResponse = ApiDataResponse<LabeledItemWithSaleDto>;
 export type DeleteLabeledItemResponse = ApiMessageResponse;
 export type TagLabeledItemSoldResponse = ApiMessageResponse;
