@@ -54,4 +54,8 @@ export type CreateWasteResponse = ApiDataResponse<WasteDisposalDto>;
 export type UpdateWasteResponse = ApiMessageResponse;
 export type DeleteWasteResponse = ApiMessageResponse;
 export type WasteStatsResponse = ApiDataResponse<WasteStatsDto | null>;
+/**
+ * `GET /waste-disposals/stats/by-category`.
+ * @deprecated unused; includes Category with the wrong alias `categorie`; groups by disposal row instead of by category. See `recyclerie_backend/.scratch/waste-stats-by-category/issues/01-fix-or-remove.md`.
+ */
 export type WasteStatsCategoryResponse = ApiDataResponse<WasteStatsDto[]>;
